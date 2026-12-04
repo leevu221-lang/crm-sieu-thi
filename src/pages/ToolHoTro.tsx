@@ -25,6 +25,7 @@ import BienBanTinhTrangHangHoa from '../components/BienBanTinhTrangHangHoa';
 import BaoGiaCongTyModal from '../components/BaoGiaCongTyModal';
 import StickerTemplateTab from '../components/StickerTemplateTab';
 import LaptopStickerTab from '../components/LaptopStickerTab';
+import BestSellerStickerTab from '../components/BestSellerStickerTab';
 import InventoryManagement from '../components/InventoryManagement';
 import { RoadshowManagement } from '../components/RoadshowManagement';
 import BbkqTab from '../components/BbkqTab';
@@ -4486,6 +4487,17 @@ export default function ToolHoTro({ pageMaintenanceState = {}, isUser43751Local 
           >
             <span className="text-lg">💻</span> LAPTOP
           </button>
+
+          <button
+            onClick={() => setActiveTab('sticker-san-pham-ban-chay')}
+            className={`flex items-center gap-2.5 py-3 px-6 rounded-full text-sm font-extrabold uppercase tracking-wide transition-all border-2 shadow-sm shrink-0 whitespace-nowrap cursor-pointer ${
+              activeTab === 'sticker-san-pham-ban-chay'
+                ? 'border-amber-500 bg-amber-50 text-amber-800 ring-2 ring-amber-400/50'
+                : 'border-slate-200 bg-white text-slate-600 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-800'
+            }`}
+          >
+            <span className="text-lg">⭐</span> SẢN PHẨM BÁN CHẠY
+          </button>
         </div>
       </div>
     );
@@ -4514,7 +4526,8 @@ export default function ToolHoTro({ pageMaintenanceState = {}, isUser43751Local 
                 activeTab === 'sticker-mln' ||
                 activeTab === 'sticker-gvgs' ||
                 activeTab === 'sticker-dcnb' ||
-                activeTab === 'sticker-laptop'
+                activeTab === 'sticker-laptop' ||
+                activeTab === 'sticker-san-pham-ban-chay'
               ));
             const Icon = item.icon;
             return (
@@ -5127,7 +5140,7 @@ export default function ToolHoTro({ pageMaintenanceState = {}, isUser43751Local 
               </motion.div>
             )}
 
-            {(activeTab === 'all-sticker' || activeTab === 'sticker-event-dmx' || activeTab === 'sticker-dong-gia-100k' || activeTab === 'sticker-event' || activeTab === 'sticker' || activeTab === 'sticker-lk' || activeTab === 'popup-all-sp' || activeTab === 'sticker-ce' || activeTab === 'sticker-mln' || activeTab === 'sticker-gvgs' || activeTab === 'sticker-dcnb' || activeTab === 'sticker-laptop') && (
+            {(activeTab === 'all-sticker' || activeTab === 'sticker-event-dmx' || activeTab === 'sticker-dong-gia-100k' || activeTab === 'sticker-event' || activeTab === 'sticker' || activeTab === 'sticker-lk' || activeTab === 'popup-all-sp' || activeTab === 'sticker-ce' || activeTab === 'sticker-mln' || activeTab === 'sticker-gvgs' || activeTab === 'sticker-dcnb' || activeTab === 'sticker-laptop' || activeTab === 'sticker-san-pham-ban-chay') && (
               <motion.div
                 key={activeTab}
                 initial={{ opacity: 0, x: 20 }}
@@ -5135,7 +5148,7 @@ export default function ToolHoTro({ pageMaintenanceState = {}, isUser43751Local 
                 exit={{ opacity: 0, x: -20 }}
                 className="space-y-6"
               >
-                {(activeTab === 'all-sticker' || activeTab === 'sticker-event-dmx' || activeTab === 'sticker-dong-gia-100k' || activeTab === 'sticker-event' || activeTab === 'sticker-lk' || activeTab === 'popup-all-sp' || activeTab === 'sticker-ce' || activeTab === 'sticker-mln' || activeTab === 'sticker-gvgs' || activeTab === 'sticker-dcnb' || activeTab === 'sticker-laptop') && renderSubTabs()}
+                {(activeTab === 'all-sticker' || activeTab === 'sticker-event-dmx' || activeTab === 'sticker-dong-gia-100k' || activeTab === 'sticker-event' || activeTab === 'sticker-lk' || activeTab === 'popup-all-sp' || activeTab === 'sticker-ce' || activeTab === 'sticker-mln' || activeTab === 'sticker-gvgs' || activeTab === 'sticker-dcnb' || activeTab === 'sticker-laptop' || activeTab === 'sticker-san-pham-ban-chay') && renderSubTabs()}
 
                 {/* Bộ chuyển đổi chế độ cho Tab GVGS: Bảng tổng hợp theo mẫu vs In tem */}
                 {activeTab === 'sticker-gvgs' && (
@@ -5185,6 +5198,8 @@ export default function ToolHoTro({ pageMaintenanceState = {}, isUser43751Local 
                   <GvgsEfficiencyReportTable externalProducts={combinedPriceData} />
                 ) : activeTab === 'sticker-laptop' ? (
                   <LaptopStickerTab />
+                ) : activeTab === 'sticker-san-pham-ban-chay' ? (
+                  <BestSellerStickerTab />
                 ) : (
                   <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Left Column */}

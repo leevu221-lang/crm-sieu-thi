@@ -143,7 +143,7 @@ const TIENICH_SUBS_TAIL: { id: string; label: string; icon: any }[] = [];
 const STICKER_VARIANTS = new Set([
   'sticker-event-dmx', 'sticker-event', 'sticker-lk', 'popup-all-sp',
   'sticker-ce', 'sticker-mln', 'sticker-gvgs', 'sticker-dcnb',
-  'sticker-dong-gia-100k', 'sticker-laptop',
+  'sticker-dong-gia-100k', 'sticker-laptop', 'sticker-san-pham-ban-chay',
 ]);
 
 /* ── Sidebar dimensions ── */
