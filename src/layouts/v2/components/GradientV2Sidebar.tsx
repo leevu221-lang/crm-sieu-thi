@@ -126,6 +126,7 @@ const HEALTH_SUBS = [
 ];
 
 const TOOLHOTRO_SUBS = [
+  { id: 'sticker-studio', label: 'Sticker Studio', icon: Sparkles },
   { id: 'all-sticker', label: 'All Sticker', icon: LayoutGrid },
   { id: 'in-dia-chi', label: 'In Địa Chỉ', icon: MapPin },
   { id: 'in-phieu-bh', label: 'In Phiếu BH', icon: FileText },

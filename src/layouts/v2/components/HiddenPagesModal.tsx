@@ -64,6 +64,7 @@ export const ALL_HIDDEN_TARGETS: HiddenTargetItem[] = [
   { key: 'tienich_kiem-ke', name: 'Tiện Ích: Kiểm Kê', group: 'Tabs Tiện Ích', isSubTab: true, parentPage: 'tienich' },
 
   // Tabs con - TOOL HỖ TRỢ
+  { key: 'toolhotro_sticker-studio', name: 'Tool Hỗ Trợ: Sticker Studio', group: 'Tabs Tool Hỗ Trợ', isSubTab: true, parentPage: 'toolhotro' },
   { key: 'toolhotro_all-sticker', name: 'Tool Hỗ Trợ: All Sticker', group: 'Tabs Tool Hỗ Trợ', isSubTab: true, parentPage: 'toolhotro' },
   { key: 'toolhotro_in-dia-chi', name: 'Tool Hỗ Trợ: In Địa Chỉ', group: 'Tabs Tool Hỗ Trợ', isSubTab: true, parentPage: 'toolhotro' },
   { key: 'toolhotro_in-phieu-bh', name: 'Tool Hỗ Trợ: In Phiếu BH', group: 'Tabs Tool Hỗ Trợ', isSubTab: true, parentPage: 'toolhotro' },

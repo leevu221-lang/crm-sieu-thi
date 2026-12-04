@@ -26,6 +26,7 @@ import BaoGiaCongTyModal from '../components/BaoGiaCongTyModal';
 import StickerTemplateTab from '../components/StickerTemplateTab';
 import LaptopStickerTab from '../components/LaptopStickerTab';
 import BestSellerStickerTab from '../components/BestSellerStickerTab';
+import StickerDesignStudio from '../components/StickerStudio/StickerDesignStudio';
 import InventoryManagement from '../components/InventoryManagement';
 import { RoadshowManagement } from '../components/RoadshowManagement';
 import BbkqTab from '../components/BbkqTab';
@@ -4374,6 +4375,17 @@ export default function ToolHoTro({ pageMaintenanceState = {}, isUser43751Local 
       <div className="sticky top-0 z-20 bg-[#f8fafc]/95 backdrop-blur-sm pb-4 -mt-2 pt-2 overflow-x-auto no-scrollbar">
         <div className="bg-white rounded-[24px] border border-slate-200/60 p-2.5 shadow-sm flex items-center gap-3 w-fit min-w-max">
           <button
+            onClick={() => setActiveTab('sticker-studio')}
+            className={`flex items-center gap-2.5 py-3 px-6 rounded-full text-sm font-extrabold uppercase tracking-wide transition-all border-2 shadow-sm shrink-0 whitespace-nowrap cursor-pointer ${
+              activeTab === 'sticker-studio'
+                ? 'border-blue-600 bg-gradient-to-r from-[#003DA5] to-indigo-600 text-white shadow-md ring-2 ring-blue-300'
+                : 'border-blue-400 bg-blue-50 text-blue-800 hover:bg-blue-100'
+            }`}
+          >
+            <span className="text-lg">🎨</span> STICKER STUDIO
+          </button>
+
+          <button
             onClick={() => setActiveTab('all-sticker')}
             className={`flex items-center gap-2.5 py-3 px-6 rounded-full text-sm font-extrabold uppercase tracking-wide transition-all border-2 shadow-sm shrink-0 whitespace-nowrap cursor-pointer ${
               activeTab === 'all-sticker'
@@ -4504,6 +4516,7 @@ export default function ToolHoTro({ pageMaintenanceState = {}, isUser43751Local 
   };
 
   const menuItems = [
+    { id: 'sticker-studio', label: 'STICKER STUDIO', icon: Sparkles, color: 'text-amber-500' },
     { id: 'all-sticker', label: 'ALL STICKER', icon: LayoutGrid, color: 'text-indigo-500' },
     { id: 'in-dia-chi', label: 'IN ĐỊA CHỈ', icon: MapPin, color: 'text-emerald-600' },
     { id: 'in-phieu-bh', label: 'IN PHIẾU BH', icon: FileText, color: 'text-sky-600' },
@@ -4511,7 +4524,7 @@ export default function ToolHoTro({ pageMaintenanceState = {}, isUser43751Local 
 
   return (
     <div className="min-h-screen bg-[#f8fafc] font-utm-avo">
-      <div className="max-w-[1800px] mx-auto p-4 sm:p-6 space-y-6">
+      <div className={`${activeTab === 'sticker-studio' ? 'w-full max-w-none p-2 sm:p-4 lg:p-5 space-y-3 sm:space-y-4' : 'max-w-[1800px] mx-auto p-4 sm:p-6 space-y-6'}`}>
         {/* Top Horizontal Navigation Bar - Mobile only (desktop uses sidebar sub-tabs) */}
         <div className="bg-white/90 backdrop-blur-xl p-2 rounded-2xl md:rounded-3xl border border-slate-200/80 shadow-sm flex items-center justify-start gap-2 overflow-x-auto no-scrollbar md:hidden">
           {menuItems.map((item) => {
@@ -5128,6 +5141,18 @@ export default function ToolHoTro({ pageMaintenanceState = {}, isUser43751Local 
               </motion.div>
             )}
 
+
+            {activeTab === 'sticker-studio' && (
+              <motion.div
+                key="sticker-studio"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.12 }}
+              >
+                <StickerDesignStudio />
+              </motion.div>
+            )}
 
             {activeTab === 'sticker-mau' && (
               <motion.div
