@@ -25,11 +25,11 @@ function getFivePointStarPoints(
 
 /**
  * Một tem tròn SẢN PHẨM BÁN CHẠY dựng 100% bằng SVG vector trên hệ tọa độ chuẩn 300 × 300.
- * Khi đặt trong lưới trang A4 (viewBox 2100 × 2970 = 210mm × 297mm), scale 2.5 => đường kính chuẩn 750 units = 75mm.
- * - Viền ngoài đen dày ~5.7px (6.4 SVG units)
- * - Vòng tròn viền phụ bên trong + 2 dải cung đen đối xứng trái/phải chuẩn mẫu siêu thị
+ * Khi đặt trong lưới trang A4 (viewBox 2100 × 2970 = 210mm × 297mm), scale 910/300 => đường kính chuẩn 910 units = 91mm.
+ * - Tỷ lệ hình tròn 1:1 tuyệt đối, không kéo giãn/méo hình
+ * - Viền ngoài đen dày, vòng tròn viền phụ bên trong + 2 dải cung đen đối xứng trái/phải
  * - 5 ngôi sao cung trên + biểu tượng trang trí tròn đen + 5 ngôi sao cung dưới
- * - Nội dung chính: SẢN PHẨM (cỡ lớn) / BÁN CHẠY (cỡ lớn nhất), căn giữa tuyệt đối
+ * - Nội dung chính: SẢN PHẨM (cỡ lớn) / BÁN CHẠY (cỡ lớn nhất), căn giữa tuyệt đối, cỡ chữ tăng tương ứng dễ đọc khi in
  */
 function BestSellerStickerGroup({
   offsetX,
@@ -145,21 +145,21 @@ function BestSellerStickerGroup({
         </g>
       </g>
 
-      {/* Nội dung chính bên trong: SẢN PHẨM / BÁN CHẠY - căn giữa tuyệt đối */}
+      {/* Nội dung chính bên trong: SẢN PHẨM / BÁN CHẠY - căn giữa tuyệt đối, cỡ chữ đậm lớn dễ đọc khi in */}
       <text
         x={center}
-        y="144"
+        y="142"
         textAnchor="middle"
         fill="#000000"
         stroke="#000000"
-        strokeWidth="1.6"
+        strokeWidth="1.7"
         strokeLinejoin="round"
         paintOrder="stroke fill"
+        fontSize="33"
+        fontWeight="900"
+        letterSpacing="-0.3"
         style={{
           fontFamily: '"UTM Avo", "Montserrat", "Inter", Arial, sans-serif',
-          fontSize: '32px',
-          fontWeight: 900,
-          letterSpacing: '-0.3px',
         }}
       >
         SẢN PHẨM
@@ -167,18 +167,18 @@ function BestSellerStickerGroup({
 
       <text
         x={center}
-        y="200"
+        y="196"
         textAnchor="middle"
         fill="#000000"
         stroke="#000000"
         strokeWidth="2.1"
         strokeLinejoin="round"
         paintOrder="stroke fill"
+        fontSize="38.5"
+        fontWeight="900"
+        letterSpacing="-0.5"
         style={{
           fontFamily: '"UTM Avo", "Montserrat", "Inter", Arial, sans-serif',
-          fontSize: '39px',
-          fontWeight: 900,
-          letterSpacing: '-0.5px',
         }}
       >
         BÁN CHẠY
@@ -189,11 +189,11 @@ function BestSellerStickerGroup({
 
 /**
  * Trang in A4 dọc chuẩn 210mm × 297mm (viewBox 2100 × 2970, tỉ lệ 10 units = 1mm):
- * - 2 cột × 3 hàng = 6 tem tròn đồng đều Ø75mm (750 units)
- * - Khoảng cách ngang 12mm (120 units), khoảng cách dọc 10mm (100 units)
- * - Căn giữa tuyệt đối toàn bộ cụm 6 tem trên trang giấy:
- *   Lề trái/phải = (210 - 162) / 2 = 24mm (240 units)
- *   Lề trên/dưới = (297 - 245) / 2 = 26mm (260 units)
+ * - 2 cột × 3 hàng = 6 tem tròn đồng đều Ø91mm (910 units), tỷ lệ 1:1 tối đa vùng in A4
+ * - Khoảng cách ngang 6mm (60 units), khoảng cách dọc 5mm (50 units) — tối ưu dễ cắt, không chồng lấn
+ * - Căn giữa tuyệt đối toàn bộ cụm 6 tem trên trang giấy, giảm tối đa lề trắng nhưng vẫn an toàn vùng in máy in laser:
+ *   Lề trái/phải = (210 - (91*2 + 6)) / 2 = 11mm (110 units)
+ *   Lề trên/dưới = (297 - (91*3 + 5*2)) / 2 = 7mm (70 units)
  */
 function BestSellerA4SvgSheet({
   prefix,
@@ -202,12 +202,12 @@ function BestSellerA4SvgSheet({
   prefix: string;
   forPrint?: boolean;
 }) {
-  const stickerDiameter = 750; // 75mm
-  const colGap = 120; // 12mm
-  const rowGap = 100; // 10mm
-  const startX = (2100 - (stickerDiameter * 2 + colGap)) / 2; // 240 (24mm)
-  const startY = (2970 - (stickerDiameter * 3 + rowGap * 2)) / 2; // 260 (26mm)
-  const stickerScale = stickerDiameter / 300; // 2.5
+  const stickerDiameter = 910; // 91mm (kích thước tối đa an toàn trên khổ A4 dọc cho 6 tem)
+  const colGap = 60; // 6mm
+  const rowGap = 50; // 5mm
+  const startX = (2100 - (stickerDiameter * 2 + colGap)) / 2; // 110 (11mm)
+  const startY = (2970 - (stickerDiameter * 3 + rowGap * 2)) / 2; // 70 (7mm)
+  const stickerScale = stickerDiameter / 300; // 3.0333... (tỷ lệ 1:1)
 
   const positions: Array<{ x: number; y: number; index: number }> = [];
   for (let row = 0; row < 3; row++) {
@@ -615,7 +615,7 @@ export default function BestSellerStickerTab() {
                   SẢN PHẨM BÁN CHẠY
                 </span>
                 <span className="text-[11.5px] sm:text-[13px] font-bold text-slate-600 leading-snug">
-                  Khổ A4 dọc (210 × 297 mm) • 6 tem tròn Ø75 mm (2 cột × 3 hàng)
+                  Khổ A4 dọc (210 × 297 mm) • 6 tem tròn lớn Ø91 mm (2 cột × 3 hàng)
                 </span>
               </div>
 
